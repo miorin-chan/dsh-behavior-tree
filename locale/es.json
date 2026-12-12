@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plano de control de árbol de comportamiento",
+    "description": "Ejecuta reflejos locales de árbol de comportamiento sin tokens, barreras de fin de turno y simulaciones antes de despertar al modelo.",
+    "detail": "docs/DETAIL.md"
+  }
+}

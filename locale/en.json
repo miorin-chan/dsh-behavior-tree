@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Behavior Tree Control Plane",
+    "description": "Runs zero-token local behavior-tree reflexes, turn-end guardrails, and dry-run checks before waking the model.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,4 @@
+# Activates `@miorin/dsh-behavior-tree` (Host control plane + Web UI surfaces).
+- insert:
+    - id: dsh-behavior-tree
+      name: '@miorin/dsh-behavior-tree'

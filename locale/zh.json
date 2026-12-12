@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "行为树反应控制面",
+    "description": "在唤醒大模型前运行零 Token 本地行为树反射、回合尾护栏与干跑沙盘验收。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
