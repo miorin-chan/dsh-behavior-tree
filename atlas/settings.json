@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-behavior-tree",
+  "items": [
+    {
+      "id": "detail",
+      "control": "detail",
+      "title": {
+        "de": "Verhaltensbaum-Steuerebene",
+        "en": "Behavior Tree Control Plane",
+        "es": "Plano de control de árbol de comportamiento",
+        "fr": "Plan de contrôle par arbre de comportement",
+        "ja": "ビヘイビアツリー制御プレーン",
+        "pt": "Plano de controle de árvore de comportamento",
+        "ru": "Плоскость управления деревом поведения",
+        "zh": "行为树反应控制面"
+      }
+    }
+  ]
+}
