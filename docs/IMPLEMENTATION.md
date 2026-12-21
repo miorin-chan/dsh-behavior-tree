@@ -1,7 +1,7 @@
-# 行为树反应控制面实现规范（DSH `0.3.0-alpha.1`）
+# 行为树反应控制面实现规范
 
-本文记录 `@miorin/dsh-behavior-tree` 在 DeepSeek Harness `0.3.0-alpha.1`（`@deepseek-ai/cordis@4.2.0-alpha.4`）
-基线上的模块边界、形式模型、宿主接缝映射、客户端协议与验证约束。
+本文记录 `@miorin/dsh-behavior-tree` 面向当前 DeepSeek Harness 宿主的模块边界、
+形式模型、宿主接缝映射、客户端协议与验证约束。
 产品目标与验收标准见[产品设计](../DESIGN.md)。
 
 ## 1. 模块划分与构建约束
@@ -97,24 +97,24 @@ export function evaluateTree(
 4. `global:*`：个人全局规则 `$DSH_HOME/behavior-tree/tree.json`。
 5. `fallback:nothing`：兜底叶子，恒返回 `{ kind: 'nothing' }`。
 
-## 3. DSH `0.3.0-alpha.1` 宿主接缝精确映射
+## 3. DSH 宿主接缝精确映射
 
-对照本机安装的 `@deepseek-ai/*@0.3.0-alpha.1` 类型声明与 `app.asar` 源码核实，
+对照当前本机安装的 `@deepseek-ai/*` 类型声明与 `app.asar` 源码核实，
 相对 2026-12-11 基于 `0.2.3-alpha.4` 撰写的调研初稿，本规范落定 **4 项关键修正与精确契约**：
 
 1. **修正 `skill` 工具调用路径（改用 `ctx.tools.execute`，不再构造 `new PtcToolRegistry`）**：
    `new PtcToolRegistry(...)` 要求宿主代码运行期导入 `@deepseek-ai/dsh-tool-registry-ptc`，
    违反工作区零 `@deepseek-ai/*` 运行期导入约束。
-   DSH `0.3.0-alpha.1` 已在 `ctx.tools` 服务上直接提供
-   `ctx.tools.execute(input: ToolBatchInput): Promise<ToolBatchResult>`，可直接复用完整共享管道（`tools/pre-execute`、
-   审批、`ctx.tools.guard()` 与沙箱），且省略 `log` 参数时不会向会话日志写入噪音事件。
+   当前 DSH 已在 `ctx.tools` 服务上直接提供 `ctx.tools.execute(input: ToolBatchInput): Promise<ToolBatchResult>`，
+   可直接复用完整共享管道（`tools/pre-execute`、审批、`ctx.tools.guard()` 与沙箱），
+   且省略 `log` 参数时不会向会话日志写入噪音事件。
 2. **修正工作区执行宿主探测（改用 `ctx.workingDirectory.host(session)`）**：
-   DSH `0.3.0-alpha.1` 已将旧 `environment(session)` 替换为 `host(session)`（本地宿主返回 `undefined`，
-   远端执行宿主返回 `{ id, cwd }`）。
+   当前 DSH 通过 `host(session)` 提供执行宿主信息（替代旧 `environment(session)`；
+   本地宿主返回 `undefined`，远端执行宿主返回 `{ id, cwd }`）。
    本地磁盘树读取与本地 `ctx.subprocess` 校验均以 `ctx.workingDirectory.host(session) === undefined` 为前提，
    避免在远端执行宿主会话中误探本机目录。
 3. **落定强类型非人类 `UserMessageSource`（声明合并 `MessageSourceMap`）**：
-   经核对 `@deepseek-ai/dsh-llm@0.3.0-alpha.1`（`message.d.ts`）与 `@deepseek-ai/dsh-tool-goal`，
+   经核对 `@deepseek-ai/dsh-llm`（`message.d.ts`）与 `@deepseek-ai/dsh-tool-goal`，
    `MessageSourceMap` 为开放的声明合并联合类型，而 `hasDirectHumanInput` 严格校验 `source.kind === 'user'`。
    插件通过 `import type` 扩展 `MessageSourceMap['behavior-tree']`，
    用 `node:crypto` `randomUUID()` 与 `Object.freeze` 构造不可变 `UserMessage`：
@@ -141,7 +141,7 @@ export function evaluateTree(
 
 ### 3.1 四大刺激输入接缝（Stimuli）
 
-| 刺激类型 | DSH `0.3.0-alpha.1` 公开接缝 | 关键实现约束 |
+| 刺激类型 | DSH 公开接缝 | 关键实现约束 |
 | --- | --- | --- |
 | 回合收尾护栏 | `'agent/turn-stopping'`（`serial`，`Scoped<Agent>`） | 监听到收尾信号且规则产出 `steer` / `wake` 时调用 `agent.steer(msg)` 促成同轮下一步；受每轮 `(sessionId, turn)` `maxSteersPerTurn` 硬上限保护。 |
 | 改动文件事实 | `'session/event'` 过滤 `event.type === 'workspace/changes'` + 可选 `ctx.get('workspaceChanges')?.summary(sessionId, seq)` | 轮次结束后直接读取官方精确改动列表；在 `'agent/turn-stopping'` 轮内需要提前探查时，仅在 `ctx.workingDirectory.host(session) === undefined` 时经 `ctx.subprocess.spawn` 运行 `git status --porcelain -z`。 |
@@ -245,7 +245,7 @@ export function evaluateTree(
    - `node tools/new-dsh-plugin/cli.mts --check plugins/dsh-behavior-tree`
    - `node tools/dsh-plugin-ts/check-inject.mts --strict dsh-behavior-tree`
    - `node tools/dsh-plugin-ts/sync-template.mts --check dsh-behavior-tree`
-   - `node tools/dsh-plugin-ts/check-target.mts --dsh 0.3.0-alpha.1 --engines-only`
+   - `node tools/dsh-plugin-ts/check-target.mts --dsh <target-dsh-version> --engines-only`
 4. **文档规范**：`./docs/scripts/reflow md ...` 与工作区 `node tools/check-md-links.mts`。
 5. **实机一次性 Profile 验收（Phase 1 起）**：在隔离 `DSH_HOME` 中验证启用/停用、
    与 `@miorin/dsh-the-harness` 同载共存、无头金丝雀零退槽/零报错及历史会话无损重开。

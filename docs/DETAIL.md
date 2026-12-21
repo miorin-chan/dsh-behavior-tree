@@ -1,4 +1,4 @@
-Standalone native behavior-tree control plane for DeepSeek Harness (`>=0.3.0-alpha.1 <0.3.1-0`).
+Standalone native behavior-tree control plane for DeepSeek Harness.
 Inserts an in-process, zero-token reactive layer between high-frequency stimuli (watchers, turn-stopping checks,
 workspace changes) and model inference—with zero Python or external daemon dependencies.
 

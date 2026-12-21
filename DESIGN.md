@@ -1,8 +1,7 @@
 # 行为树反应控制面产品设计
 
 本文定义 `@miorin/dsh-behavior-tree` 的产品定位、目标体验、安全边界与验收标准。
-技术接口、DSH `0.3.0-alpha.1` 宿主接缝与数据模型见[实现规范](docs/IMPLEMENTATION.md)，
-其余文档从[项目文档索引](docs/README.md)查阅。
+技术接口、DSH 宿主接缝与数据模型见[实现规范](docs/IMPLEMENTATION.md)，其余文档从[项目文档索引](docs/README.md)查阅。
 
 ## 要解决的问题
 
