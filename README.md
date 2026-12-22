@@ -17,8 +17,8 @@ Native in-process behavior-tree reactive control plane for DeepSeek Harness.
 - **Native DSH integration & safety boundaries**: connects directly to DSH public seams (`agent/turn-stopping`,
   `workspace/changes`, `ctx.tools.execute`, `ctx.subprocess`), enforces non-`'user'` message `source` isolation,
   aborts silent background `ask` approvals cleanly, and applies hard reflex-storm circuit breakers.
-- **Standalone & coexistent**: ships as a top-level independent bundle (outside Atlas aggregates by default)
-  and coexists without conflicts alongside `@miorin/dsh-the-harness`.
+- **Standalone & coexistent**: ships as a top-level independent bundle and coexists
+  without conflicts alongside `@miorin/dsh-the-harness`.
 
 ## Getting Started (Source Checkout)
 

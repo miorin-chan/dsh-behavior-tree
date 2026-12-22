@@ -23,10 +23,9 @@ DeepSeek Harness（DSH）现有的内置编排机制几乎全部采用 LLM-first
 
 ### 1. 独立单包与双路线共存
 
-- **顶层独立发布，不默认纳入 Atlas 聚合包**：本插件向根会话注入模型工具、托管后台 0-Token 守望计时器，
+- **顶层独立发布**：本插件向根会话注入模型工具、托管后台 0-Token 守望计时器，
   并接入 `agent/turn-stopping` 与 `agent/pre-step` 生命周期控制环，属于能力边界明确的独立控制面。
-  默认以顶层独立包 `@miorin/dsh-behavior-tree` 安装和启停；后续如纳入聚合包，
-  仅允许以默认关闭（`enabled: false`）归入 Session Atlas。
+  以顶层独立包 `@miorin/dsh-behavior-tree` 安装和启停。
 - **与 `@miorin/dsh-the-harness` 零冲突共存**：两者使用完全独立的服务名、持久化存储域（`behavior_tree_state`）、
   HTTP/SSE 路由前缀（`/api/behavior-tree/*`）、右侧栏标签页 ID（`dsh-behavior-tree`）与词条命名空间，
   用户可在同一 profile 中同时开启方案甲与方案乙，并在工作区磁盘 JSON 层共享行为树与轨迹资产。
