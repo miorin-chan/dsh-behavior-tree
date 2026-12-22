@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Verhaltensbaum-Steuerebene",
-    "description": "Führt lokale Null-Token-Verhaltensbaum-Reflexe, Rundenende-Leitplanken und Trockenläufe vor dem Aufwecken des Modells aus.",
-    "detail": "docs/DETAIL.md"
+    "description": "In Entwicklung. Soll Routineprüfungen lokal erledigen und das Modell nur bei Bedarf wecken. Diese Version hat noch keine nutzbaren Funktionen."
   }
 }

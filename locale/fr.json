@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Plan de contrôle par arbre de comportement",
-    "description": "Exécute des réflexes locaux d’arbre de comportement sans jetons, des garde-fous de fin de tour et des simulations avant de réveiller le modèle.",
-    "detail": "docs/DETAIL.md"
+    "description": "En développement. Traitera les vérifications courantes en local et ne réveillera le modèle qu’au besoin ; cette version n’a pas encore de fonction utilisable."
   }
 }

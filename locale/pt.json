@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Plano de controle de árvore de comportamento",
-    "description": "Executa reflexos locais de árvore de comportamento sem tokens, guardas de fim de turno e simulações antes de acordar o modelo.",
-    "detail": "docs/DETAIL.md"
+    "description": "Em desenvolvimento. Vai resolver verificações de rotina localmente e acionar o modelo só quando necessário; esta versão ainda não tem recursos utilizáveis."
   }
 }

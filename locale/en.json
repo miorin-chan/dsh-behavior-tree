@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Behavior Tree Control Plane",
-    "description": "Runs zero-token local behavior-tree reflexes, turn-end guardrails, and dry-run checks before waking the model.",
+    "description": "In development. It will handle routine checks locally and wake the model only when needed; this version has no working features yet.",
     "detail": "docs/DETAIL.md"
   }
 }
