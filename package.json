@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-behavior-tree",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "Runs zero-token local behavior-tree reflexes, turn-end guardrails, and dry-run checks before waking the model.",
   "type": "module",
